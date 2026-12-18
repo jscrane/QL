@@ -28,6 +28,20 @@ void IO::operator=(uint8_t b) {
 	case MDV_CTRL:
 		_mdv.write_control(b);
 		break;
+	case RTC_RESET:
+		// setting the clock (MT.SCLCK): QDOS and Minerva clear it here, then count
+		// each byte up from 0 with writes to RTC_STEP
+		_rtc = 0;
+		break;
+	case RTC_STEP:
+		// a clear bit steps one byte: bit 4 the most significant ... bit 1 the least
+		for (int bit = 4; bit >= 1; bit--)
+			if (!(b & (1 << bit))) {
+				unsigned shift = (bit - 1) * 8;
+				uint32_t byte = ((_rtc >> shift) + 1) & 0xff;
+				_rtc = (_rtc & ~(0xffu << shift)) | (byte << shift);
+			}
+		break;
 	case TRANSMIT_CTRL:
 		// ignore for now...
 		break;
@@ -106,7 +120,7 @@ void IO::reset() {
 	_mdv.reset();
 	_ipc.reset();
 	_irq_status = _irq_mask = 0;
-	_rtc = 0;
+	// the clock keeps running through a reset, as on a real QL
 }
 
 void IO::checkpoint(Checkpoint &c) {
