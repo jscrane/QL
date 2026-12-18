@@ -12,6 +12,11 @@ LIBRARIES := Adafruit_GFX Adafruit_BusIO Wire SPI ESP32Lib FS SD
 #LIBRARIES += PS2KeyAdvanced PS2KeyMap
 PSRAM := enabled
 
+# LilyGO TTGO VGA32 (no PSRAM: 128kB QL, see config.h)
+#BOARD := ttgo-t7-v14-mini32
+#CPPFLAGS += -DVGA_3BIT_PACKED -DSD_MAX_FILES=3
+#PSRAM := disabled
+
 QL: rom-headers all
 
 rom-headers:

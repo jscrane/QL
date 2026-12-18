@@ -2,7 +2,9 @@
 
 An emulation of the Sinclair QL with 640kB of RAM and two double-density CST QDisc floppies.
 
-So far, this has only been tested on an Olimex `esp32-sbc-fabgl` [board](https://www.olimex.com/Products/Retro-Computers/ESP32-SBC-FabGL/open-source-hardware).
+So far, this has been tested on an Olimex `esp32-sbc-fabgl` [board](https://www.olimex.com/Products/Retro-Computers/ESP32-SBC-FabGL/open-source-hardware)
+and a LilyGO TTGO VGA32 v1.4. The TTGO has no PSRAM, so it runs a standard 128kB QL with one screen
+buffer and a packed 3-bit VGA frame buffer (see `config.h` and the `Makefile`).
 
 ## Missing Features
 
