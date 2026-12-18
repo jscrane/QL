@@ -100,7 +100,19 @@ void setup() {
 
 	machine.begin();
 	user_ram.begin();
+#if defined(VGA_ISR_CORE)
+	// ESP32Lib allocates its line interrupt on the core that calls init()
+	static TaskHandle_t setup_task;
+	setup_task = xTaskGetCurrentTaskHandle();
+	xTaskCreatePinnedToCore([](void *) {
+		screen.begin();
+		xTaskNotifyGive(setup_task);
+		vTaskDelete(nullptr);
+	}, "screen_begin", 4096, nullptr, 5, nullptr, VGA_ISR_CORE);
+	ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+#else
 	screen.begin();
+#endif
 	keyboard.register_fnkey_handler(F6 | F7 | F8 | F9 | F10, function_keys);
 
 	io.set_display_ctrl([](uint8_t b) { screen.set_mode(b); });

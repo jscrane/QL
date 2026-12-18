@@ -11,6 +11,12 @@
 
 #define PROGRAMS	"/QL"
 
+// ESP32: start the display on core 0, so its line interrupt doesn't compete with
+// the 68000, which runs in loop() on core 1
+#if defined(ARDUINO_ARCH_ESP32) && !defined(VGA_ISR_CORE)
+#define VGA_ISR_CORE	0
+#endif
+
 #if !defined(TOTAL_RAM_KB)
 #if defined(BOARD_HAS_PSRAM)
 #define TOTAL_RAM_KB	640
